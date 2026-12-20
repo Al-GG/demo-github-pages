@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="js/demo.js" data-vista="visitante"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ff6b2c">
+    <script src="js/preferencias.js"></script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="icono-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="icono-180.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <!-- Vista previa al compartir en WhatsApp, Facebook, X, etc. (solo en el detalle de un aviso) -->
+    
+    <title>Inicio · Huellas Ñuñoa</title>
+    <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="vendor/leaflet/leaflet.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="sitio-cabecera">
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+    
+    <!-- Cinta de novedades estilo noticiero: avanza de derecha a izquierda (js/app.js la duplica para que el
+         ciclo no tenga cortes). Se detiene al pasar el mouse, al enfocarla, con el botón de pausa o con la
+         opción "Reducir movimiento" del panel de accesibilidad. -->
+    <section class="anuncio novedades" aria-label="Novedades recientes de la comuna">
+        <span class="novedades-titulo"><span aria-hidden="true">🐾</span> <strong>Ñuñoa</strong><span class="anuncio-extra"> · Lo último</span></span>
+        <div class="novedades-ventana">
+            <ul class="novedades-pista" id="novedades-pista">
+                <li class="novedad novedad-avistada">
+                    <a href="reportes/17.html">
+                        <span class="novedad-icono" aria-hidden="true">👀</span>
+                        <b>Gato avistado</b>
+                        <span class="novedad-detalle">· blanco y negro · ayer</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-encontrada">
+                    <a href="reportes/13.html">
+                        <span class="novedad-icono" aria-hidden="true">🤗</span>
+                        <b>Gato encontrado</b>
+                        <span class="novedad-detalle">· blanco, gris · hace 2 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-encontrada">
+                    <a href="reportes/16.html">
+                        <span class="novedad-icono" aria-hidden="true">🤗</span>
+                        <b>Gato encontrado</b>
+                        <span class="novedad-detalle">· gris atigrado · hace 2 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-avistada">
+                    <a href="reportes/10.html">
+                        <span class="novedad-icono" aria-hidden="true">👀</span>
+                        <b>Perro avistado</b>
+                        <span class="novedad-detalle">· crema · hace 2 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-avistada">
+                    <a href="reportes/24.html">
+                        <span class="novedad-icono" aria-hidden="true">👀</span>
+                        <b>Mascota avistada (tortuga)</b>
+                        <span class="novedad-detalle">· café · hace 2 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-encontrada">
+                    <a href="reportes/7.html">
+                        <span class="novedad-icono" aria-hidden="true">🤗</span>
+                        <b>Perro encontrado</b>
+                        <span class="novedad-detalle">· blanco · hace 2 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-perdida">
+                    <a href="reportes/6.html">
+                        <span class="novedad-icono" aria-hidden="true">😢</span>
+                        <b>Perro perdido: Pelusa</b>
+                        <span class="novedad-detalle">· café, negro · hace 3 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-avistada">
+                    <a href="reportes/2.html">
+                        <span class="novedad-icono" aria-hidden="true">👀</span>
+                        <b>Perro avistado</b>
+                        <span class="novedad-detalle">· negro con café · hace 3 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-resuelto">
+                    <a href="reportes/12.html">
+                        <span class="novedad-icono" aria-hidden="true">💛</span>
+                        <b>¡Kiara volvió a casa!</b>
+                        <span class="novedad-detalle">· Reencuentro hace 13 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-resuelto">
+                    <a href="reportes/19.html">
+                        <span class="novedad-icono" aria-hidden="true">💛</span>
+                        <b>¡Final feliz! Gato encontrado</b>
+                        <span class="novedad-detalle">· Reencuentro hace 15 días</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <button type="button" class="novedades-boton oculto" id="novedades-pausa" aria-pressed="false"
+                aria-label="Pausar la cinta de novedades">⏸</button>
+    </section>
+    <div class="cabecera">
+        <div class="contenedor cabecera-fila">
+            <a href="index.html" class="marca">
+                <span class="marca-icono" aria-hidden="true">🐾</span>
+                huellas
+                <span class="marca-comuna">Ñuñoa</span>
+            </a>
+            <a href="login.html" class="btn btn-primario btn-chico cabecera-reportar">+ Reportar</a>
+
+            <!-- En celular el menú se agrupa en un panel; js/app.js muestra este botón y lo controla -->
+            <button type="button" class="menu-boton" id="menu-boton" aria-controls="menu-principal" aria-expanded="false">
+                
+                <span class="menu-barras" aria-hidden="true"><span></span></span>
+                <span class="menu-etiqueta">Menú</span>
+                
+                
+            </button>
+
+            <nav class="nav" id="menu-principal" aria-label="Menú principal">
+                
+
+                <p class="menu-grupo solo-movil">Explorar</p>
+                <a href="index.html" class="solo-movil"><span class="menu-icono" aria-hidden="true">🗺️</span>Mapa y avisos</a>
+                <a href="finales-felices.html" class="solo-movil"><span class="menu-icono" aria-hidden="true">💛</span>Finales felices</a>
+                <a href="encuesta.html" class="solo-movil"><span class="menu-icono" aria-hidden="true">📝</span>Danos tu opinión</a>
+                <a href="ayuda.html"><span class="menu-icono solo-movil" aria-hidden="true">🧭</span>Ayuda</a>
+
+                
+                
+                    <p class="menu-grupo solo-movil">Tu cuenta</p>
+                    <a href="login.html"><span class="menu-icono solo-movil" aria-hidden="true">🔑</span>Ingresar</a>
+                    <a href="registro.html"><span class="menu-icono solo-movil" aria-hidden="true">✨</span>Crear cuenta</a>
+                
+            </nav>
+        </div>
+    </div>
+
+    <!-- Avisos en vivo (js/app.js consulta /api/avisos cada 30 s) y tarjetas emergentes -->
+    
+</header>
+
+<section class="heroe">
+    <div class="contenedor heroe-grilla">
+        <div>
+            <span class="chip">🏡 Comunidad de <span>Ñuñoa</span></span>
+            <h1>Cada <span class="resaltado">huella</span> los acerca a casa</h1>
+            <p class="heroe-bajada">Avisos de mascotas perdidas, encontradas y avistadas en un solo lugar.
+                Publica en un minuto y te mostramos al tiro las pistas que podrían coincidir.</p>
+            <div class="acciones">
+                <a href="#mapa" class="btn btn-primario">Ver el mapa 🗺️</a>
+                <a href="login.html" class="btn">Publicar un aviso</a>
+            </div>
+        </div>
+        <div class="heroe-arte" aria-hidden="true">
+            <div class="burbuja">🐕</div>
+            <div class="sticker sticker-1">🐈</div>
+            <div class="sticker sticker-2">🦴</div>
+            <div class="sticker-texto">¡Vuelve a casa!</div>
+        </div>
+    </div>
+</section>
+
+<div class="contenedor">
+    
+    
+</div>
+
+<main id="contenido" tabindex="-1" class="contenedor">
+    <nav class="accesos" aria-label="Crear un reporte">
+        <a href="login.html" class="acceso acceso-perdida">
+            <span class="acceso-icono">😢</span>
+            <span><strong>Perdí mi mascota</strong><small>Crea su ficha y busca pistas</small></span>
+            <span class="acceso-flecha">→</span>
+        </a>
+        <a href="login.html" class="acceso acceso-encontrada">
+            <span class="acceso-icono">🤗</span>
+            <span><strong>Encontré una</strong><small>Está conmigo, busco a su familia</small></span>
+            <span class="acceso-flecha">→</span>
+        </a>
+        <a href="login.html" class="acceso acceso-avistada">
+            <span class="acceso-icono">👀</span>
+            <span><strong>Vi una suelta</strong><small>Deja la pista aunque no la tengas</small></span>
+            <span class="acceso-flecha">→</span>
+        </a>
+    </nav>
+
+
+    <div class="cifras">
+        <span class="cifra cifra-perdida"><b>10</b> buscando su casa</span>
+        <span class="cifra cifra-encontrada"><b>6</b> encontradas</span>
+        <span class="cifra cifra-avistada"><b>5</b> avistamientos</span>
+        <a href="finales-felices.html" class="cifra cifra-reunida"><b>3</b> 💛 de vuelta en casa</a>
+    </div>
+
+    <h2 class="titulo-seccion" id="buscar"><span>🔎</span> Buscar en el barrio</h2>
+    <form action="index.html#buscar" method="get" class="filtros" role="search">
+        <label class="buscador">
+            <span class="sr">Buscar</span>
+            <input type="search" name="q" value="" maxlength="80"
+                   placeholder="Ej: negro collar rojo, labrador, plaza…" autocomplete="off">
+        </label>
+        <select name="tipo" aria-label="Tipo de aviso">
+            <option value="">Todos los tipos</option>
+            <option value="PERDIDA">Perdida</option>
+            <option value="ENCONTRADA" selected="selected">Encontrada</option>
+            <option value="AVISTADA">Avistada</option>
+        </select>
+        <select name="especie" aria-label="Especie">
+            <option value="">Todas las especies</option>
+            <option value="PERRO" selected="selected">Perro</option>
+            <option value="GATO">Gato</option>
+            <option value="OTRO">Otro</option>
+        </select>
+        <select name="sexo" aria-label="Sexo">
+            <option value="">Cualquier sexo</option>
+            <option value="MACHO">Macho</option>
+            <option value="HEMBRA">Hembra</option>
+            <option value="DESCONOCIDO">No se sabe</option>
+        </select>
+        <button type="submit" class="btn btn-primario btn-chico">Buscar</button>
+        <a href="index.html#buscar" class="btn btn-chico">✕ Limpiar</a>
+    </form>
+    <p class="resultado" aria-live="polite">
+        <b>3</b>
+            avisos encontrados
+            
+        
+    </p>
+
+    <div id="mapa-inicio" class="mapa"
+         data-lat="-33.4569" data-lng="-70.5979" data-api="api/reportes_especie-PERRO_tipo-ENCONTRADA.json"></div>
+    <p class="leyenda">
+        <span><i class="punto punto-perdida"></i> Perdida</span>
+        <span><i class="punto punto-encontrada"></i> Encontrada</span>
+        <span><i class="punto punto-avistada"></i> Avistada</span>
+    </p>
+
+    <h2 class="titulo-seccion" id="avisos"><span>🐾</span>
+        Resultados</h2>
+    
+    <div class="grilla">
+        
+            <article class="tarjeta">
+    <a href="reportes/7.html" class="tarjeta-enlace">
+        <span class="etiqueta etiqueta-encontrada">Encontrada</span>
+        <img src="fotos/9e899742-1d45-4cbe-9073-d638b90afed7.jpg" alt="Foto de la mascota" class="tarjeta-foto" loading="lazy">
+        
+        <div class="tarjeta-cuerpo">
+            <h3>Perro encontrado</h3>
+            <p class="tenue">🎨 blanco · Pequeño</p>
+            <p class="tenue">📅 18-12-2026 · 📍 Cerca de la feria</p>
+        </div>
+    </a>
+</article>
+        
+            <article class="tarjeta">
+    <a href="reportes/11.html" class="tarjeta-enlace">
+        <span class="etiqueta etiqueta-encontrada">Encontrada</span>
+        <img src="fotos/5f4a3cd5-29f8-428a-bd33-6e8b95e056a2.jpg" alt="Foto de la mascota" class="tarjeta-foto" loading="lazy">
+        
+        <div class="tarjeta-cuerpo">
+            <h3>Perro encontrado</h3>
+            <p class="tenue">🎨 café claro, blanco · Mediano</p>
+            <p class="tenue">📅 17-12-2026 · 📍 Esquina del almacén</p>
+        </div>
+    </a>
+</article>
+        
+            <article class="tarjeta">
+    <a href="reportes/3.html" class="tarjeta-enlace">
+        <span class="etiqueta etiqueta-encontrada">Encontrada</span>
+        <img src="fotos/52b335a1-0fe0-4ee0-aadb-ca323eb94e48.jpg" alt="Foto de la mascota" class="tarjeta-foto" loading="lazy">
+        
+        <div class="tarjeta-cuerpo">
+            <h3>Perro encontrado</h3>
+            <p class="tenue">🎨 dorado · Grande</p>
+            <p class="tenue">📅 13-12-2026 · 📍 Frente al supermercado</p>
+        </div>
+    </a>
+</article>
+        
+    </div>
+    
+
+    <section class="finales">
+        <h2 class="titulo-seccion"><span>💛</span> Finales felices</h2>
+        <p class="tenue">Mascotas que volvieron a casa gracias a los vecinos.</p>
+        <div class="grilla">
+            
+                <article class="tarjeta tarjeta-final">
+    <a href="reportes/12.html" class="tarjeta-enlace">
+        <span class="etiqueta etiqueta-reunida">🎉 ¡De vuelta en casa!</span>
+        <img src="fotos/698f2f68-bedd-4d50-995b-68d10dfdfad5.jpg" alt="Foto de la mascota" class="tarjeta-foto" loading="lazy">
+        
+        <div class="tarjeta-cuerpo">
+            <h3>Kiara</h3>
+            <blockquote class="historia">Una vecina la vio en el mapa y me escribió. ¡Gracias!</blockquote>
+            <p class="tenue">💛 Reunida el 07-12-2026</p>
+        </div>
+    </a>
+</article>
+            
+                <article class="tarjeta tarjeta-final">
+    <a href="reportes/19.html" class="tarjeta-enlace">
+        <span class="etiqueta etiqueta-reunida">🎉 ¡De vuelta en casa!</span>
+        <img src="fotos/cc69469d-abc6-48c5-8d90-046500227c1f.jpg" alt="Foto de la mascota" class="tarjeta-foto" loading="lazy">
+        
+        <div class="tarjeta-cuerpo">
+            <h3>Gato encontrada</h3>
+            <blockquote class="historia">Su familia lo reconoció en el mapa: vivía a dos cuadras y se llama Garfield.</blockquote>
+            <p class="tenue">💛 Reunida el 05-12-2026</p>
+        </div>
+    </a>
+</article>
+            
+                <article class="tarjeta tarjeta-final">
+    <a href="reportes/9.html" class="tarjeta-enlace">
+        <span class="etiqueta etiqueta-reunida">🎉 ¡De vuelta en casa!</span>
+        <img src="fotos/2c2bc5d5-036f-4080-870c-5e1f1a04ec54.jpg" alt="Foto de la mascota" class="tarjeta-foto" loading="lazy">
+        
+        <div class="tarjeta-cuerpo">
+            <h3>Bruno</h3>
+            <blockquote class="historia">Lo encontró un vecino gracias al afiche con QR que pegamos en la feria. ¡Gracias a todos!</blockquote>
+            <p class="tenue">💛 Reunida el 30-11-2026</p>
+        </div>
+    </a>
+</article>
+            
+        </div>
+        <p><a href="finales-felices.html" class="btn btn-chico">Ver todas las historias →</a></p>
+    </section>
+</main>
+
+<footer>
+    <div class="ola" aria-hidden="true"></div>
+    <div class="pie">
+        <div class="contenedor">
+            <div class="pie-grilla">
+                <div>
+                    <a href="index.html" class="marca"><span class="marca-icono" aria-hidden="true">🐾</span> huellas</a>
+                    <p>Búsqueda colaborativa de mascotas perdidas, encontradas y avistadas en
+                        <span>Ñuñoa</span>. Entre vecinos, cada pista cuenta.</p>
+                </div>
+                <div>
+                    <h3>Reportar</h3>
+                    <ul>
+                        <li><a href="login.html">Perdí mi mascota</a></li>
+                        <li><a href="login.html">Encontré una mascota</a></li>
+                        <li><a href="login.html">Vi una mascota suelta</a></li>
+                        <li><a href="finales-felices.html">💛 Finales felices</a></li>
+                        <li><a href="encuesta.html">📝 Danos tu opinión</a></li>
+                        <li><a href="ayuda.html">🧭 Cómo usar Huellas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Tu seguridad</h3>
+                    <ul>
+                        <li>📍 Ubicaciones siempre aproximadas</li>
+                        <li>✉️ Tu correo nunca se muestra</li>
+                        <li>🚩 Reportes moderados por la comunidad</li>
+                        <li>🤝 Coincidencias: sugerencias que tú confirmas</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>El equipo</h3>
+                    <ul class="pie-equipo">
+                        <li><b>Luis Quintana</b><span>Coordinación y alianzas</span></li>
+                        <li><b>Daniel Sagua</b><span>Arquitectura y desarrollo</span></li>
+                        <li><b>Jaime Sepúlveda</b><span>Datos, calidad y seguridad</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pie-legal">
+                <p>Nunca pagues “recompensas” por adelantado. Si algo te parece sospechoso, denúncialo.</p>
+                <p>Proyecto PEP801 · Plataforma gratuita para la ciudadanía · Piloto en <span>Ñuñoa</span>, Gran Santiago</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de accesibilidad (lo controla js/app.js; las preferencias se guardan en este navegador) -->
+    <button type="button" class="a11y-boton" id="a11y-boton" aria-controls="a11y-panel" aria-expanded="false"
+            title="Accesibilidad" aria-label="Opciones de accesibilidad">♿</button>
+    <section class="a11y-panel" id="a11y-panel" role="dialog" aria-labelledby="a11y-titulo" hidden>
+        <h2 id="a11y-titulo">Accesibilidad
+            <button type="button" class="a11y-cerrar" id="a11y-cerrar" aria-label="Cerrar panel">✕</button></h2>
+
+        <fieldset class="a11y-grupo">
+            <legend>Tema</legend>
+            <div class="a11y-segmentos">
+                <label><input type="radio" name="a11y-tema" value="auto"> Automático</label>
+                <label><input type="radio" name="a11y-tema" value="claro"> ☀️ Claro</label>
+                <label><input type="radio" name="a11y-tema" value="oscuro"> 🌙 Oscuro</label>
+            </div>
+        </fieldset>
+
+        <fieldset class="a11y-grupo">
+            <legend>Tamaño del texto</legend>
+            <div class="a11y-tamano">
+                <button type="button" id="a11y-menos" aria-label="Achicar texto">A−</button>
+                <output id="a11y-escala" aria-live="polite">100%</output>
+                <button type="button" id="a11y-mas" aria-label="Agrandar texto">A+</button>
+            </div>
+        </fieldset>
+
+        <fieldset class="a11y-grupo">
+            <legend>Lectura</legend>
+            <label class="a11y-interruptor"><span>Alto contraste<small>Colores más marcados, sin fondos decorativos</small></span>
+                <input type="checkbox" data-pref="contraste"></label>
+            <label class="a11y-interruptor"><span>Fuente legible<small>Atkinson Hyperlegible, pensada para baja visión</small></span>
+                <input type="checkbox" data-pref="fuenteLegible"></label>
+            <label class="a11y-interruptor"><span>Espaciado amplio<small>Más aire entre letras, palabras y líneas</small></span>
+                <input type="checkbox" data-pref="espaciado"></label>
+            <label class="a11y-interruptor"><span>Subrayar enlaces</span>
+                <input type="checkbox" data-pref="subrayar"></label>
+            <label class="a11y-interruptor"><span>Reducir animaciones</span>
+                <input type="checkbox" data-pref="sinMovimiento"></label>
+        </fieldset>
+
+        <button type="button" class="btn btn-chico a11y-restablecer" id="a11y-restablecer">Restablecer todo</button>
+    </section>
+</footer>
+</body>
+</html>

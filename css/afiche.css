@@ -1,0 +1,89 @@
+/* Afiche imprimible. Colores fijos (no dependen del tema oscuro ni del alto contraste del sitio). */
+@font-face { font-family: "Fredoka"; src: url("../fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Nunito"; src: url("../fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; }
+
+:root {
+    --tinta: #1d1630;
+    --acento: #e4551b;
+    --perdida: #d62b45;
+    --encontrada: #11845e;
+    --avistada: #e0a100;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+    margin: 0; background: #e9e4dc; color: var(--tinta);
+    font-family: "Nunito", system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+
+/* ---------- Barra (solo pantalla) ---------- */
+.barra {
+    max-width: 210mm; margin: 0 auto; padding: 1rem; display: flex; flex-wrap: wrap; gap: .7rem; align-items: center;
+}
+.barra p { flex-basis: 100%; margin: .2rem 0 0; font-size: .92rem; font-weight: 600; }
+.boton {
+    font: 700 1rem "Nunito", sans-serif; padding: .6rem 1.2rem; border-radius: 999px; cursor: pointer;
+    border: 2.5px solid var(--tinta); background: #fff; color: var(--tinta); text-decoration: none;
+    box-shadow: 3px 3px 0 var(--tinta);
+}
+.boton-principal { background: #ff6b2c; color: var(--tinta); }
+
+/* ---------- Hoja ---------- */
+.hoja {
+    width: 200mm; min-height: 265mm; margin: 0 auto 2rem; background: #fff; padding: 8mm;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+}
+.afiche { --color: var(--perdida); height: 100%; display: flex; flex-direction: column; gap: 4mm; }
+.afiche-encontrada { --color: var(--encontrada); }
+.afiche-avistada { --color: var(--avistada); }
+
+.afiche-cabeza { background: var(--color); color: #fff; text-align: center; border-radius: 5mm; padding: 4mm 4mm 3mm; }
+.afiche-avistada .afiche-cabeza { color: var(--tinta); }
+.afiche-cabeza h1 {
+    margin: 0; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 25mm; line-height: 1; letter-spacing: .02em;
+}
+.afiche-cabeza p { margin: 1.5mm 0 0; font-family: "Fredoka", sans-serif; font-size: 8mm; font-weight: 600; }
+
+.afiche-foto { height: 92mm; border-radius: 5mm; overflow: hidden; border: 1.2mm solid var(--tinta); background: #f3efe8; }
+.afiche-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sin-foto { height: 100%; display: grid; place-items: center; font-size: 45mm; }
+
+.afiche-lugar { margin: 0; text-align: center; font-size: 5.2mm; line-height: 1.35; }
+
+.afiche-rasgos {
+    list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 5mm;
+    font-size: 4.4mm;
+}
+.afiche-rasgos li { display: flex; gap: 2mm; border-bottom: .4mm dashed #b9b2a8; padding-bottom: 1mm; }
+.afiche-rasgos li.ancho { grid-column: 1 / -1; }
+.afiche-rasgos span { color: #5b5470; font-weight: 800; text-transform: uppercase; font-size: 3.2mm; letter-spacing: .05em; padding-top: .7mm; flex: none; }
+
+.afiche-contacto {
+    display: flex; gap: 5mm; align-items: center; border: 1mm solid var(--tinta); border-radius: 5mm; padding: 3mm 5mm 3mm 3mm;
+}
+.qr { width: 38mm; height: 38mm; flex: none; }
+.afiche-contacto strong { font-family: "Fredoka", sans-serif; font-size: 6.4mm; font-weight: 600; line-height: 1.15; display: block; }
+.afiche-contacto p { margin: 1.5mm 0 0; font-size: 4.5mm; }
+.url { font-size: 5.4mm; color: var(--acento); word-break: break-all; }
+.pequeno { font-size: 3.3mm !important; color: #5b5470; }
+
+.tiras { display: grid; grid-template-columns: repeat(7, 1fr); border-top: .5mm dashed var(--tinta); margin-top: auto; }
+.tira {
+    writing-mode: vertical-rl; transform: rotate(180deg); height: 34mm; padding: 1.5mm 0; text-align: center;
+    border-left: .5mm dashed var(--tinta); font-size: 3.3mm; display: flex; flex-direction: column; justify-content: center; gap: 1mm;
+}
+.tira b { font-family: "Fredoka", sans-serif; font-weight: 600; }
+.tira:first-child { border-left: 0; }
+
+/* ---------- Impresión ---------- */
+@page { margin: 8mm; }
+@media print {
+    body { background: #fff; }
+    .no-imprimir { display: none !important; }
+    .hoja { width: auto; min-height: 0; height: 262mm; margin: 0; padding: 0; box-shadow: none; }
+}
+@media screen and (max-width: 820px) {
+    /* En el celular se ve la hoja a escala */
+    .hoja { zoom: .48; }
+    .barra { font-size: .95rem; }
+}

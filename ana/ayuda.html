@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="../js/demo.js" data-vista="ana"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ff6b2c">
+    <script src="../js/preferencias.js"></script>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icono-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../icono-180.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <!-- Vista previa al compartir en WhatsApp, Facebook, X, etc. (solo en el detalle de un aviso) -->
+    
+    <title>Ayuda: cómo usar Huellas · Huellas Ñuñoa</title>
+    <link rel="preload" href="../fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <script src="../vendor/leaflet/leaflet.js" defer></script>
+    <script src="../js/app.js" defer></script>
+</head>
+<body>
+<header class="sitio-cabecera">
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+    
+    <!-- Cinta de novedades estilo noticiero: avanza de derecha a izquierda (js/app.js la duplica para que el
+         ciclo no tenga cortes). Se detiene al pasar el mouse, al enfocarla, con el botón de pausa o con la
+         opción "Reducir movimiento" del panel de accesibilidad. -->
+    <section class="anuncio novedades" aria-label="Novedades recientes de la comuna">
+        <span class="novedades-titulo"><span aria-hidden="true">🐾</span> <strong>Ñuñoa</strong><span class="anuncio-extra"> · Lo último</span></span>
+        <div class="novedades-ventana">
+            <ul class="novedades-pista" id="novedades-pista">
+                <li class="novedad novedad-avistada">
+                    <a href="reportes/17.html">
+                        <span class="novedad-icono" aria-hidden="true">👀</span>
+                        <b>Gato avistado</b>
+                        <span class="novedad-detalle">· blanco y negro · ayer</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-encontrada">
+                    <a href="reportes/13.html">
+                        <span class="novedad-icono" aria-hidden="true">🤗</span>
+                        <b>Gato encontrado</b>
+                        <span class="novedad-detalle">· blanco, gris · hace 2 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-encontrada">
+                    <a href="reportes/16.html">
+                        <span class="novedad-icono" aria-hidden="true">🤗</span>
+                        <b>Gato encontrado</b>
+                        <span class="novedad-detalle">· gris atigrado · hace 2 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-avistada">
+                    <a href="reportes/10.html">
+                        <span class="novedad-icono" aria-hidden="true">👀</span>
+                        <b>Perro avistado</b>
+                        <span class="novedad-detalle">· crema · hace 2 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-avistada">
+                    <a href="reportes/24.html">
+                        <span class="novedad-icono" aria-hidden="true">👀</span>
+                        <b>Mascota avistada (tortuga)</b>
+                        <span class="novedad-detalle">· café · hace 2 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-encontrada">
+                    <a href="reportes/7.html">
+                        <span class="novedad-icono" aria-hidden="true">🤗</span>
+                        <b>Perro encontrado</b>
+                        <span class="novedad-detalle">· blanco · hace 2 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-perdida">
+                    <a href="reportes/6.html">
+                        <span class="novedad-icono" aria-hidden="true">😢</span>
+                        <b>Perro perdido: Pelusa</b>
+                        <span class="novedad-detalle">· café, negro · hace 3 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-avistada">
+                    <a href="reportes/2.html">
+                        <span class="novedad-icono" aria-hidden="true">👀</span>
+                        <b>Perro avistado</b>
+                        <span class="novedad-detalle">· negro con café · hace 3 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-resuelto">
+                    <a href="reportes/12.html">
+                        <span class="novedad-icono" aria-hidden="true">💛</span>
+                        <b>¡Kiara volvió a casa!</b>
+                        <span class="novedad-detalle">· Reencuentro hace 13 días</span>
+                    </a>
+                </li>
+                <li class="novedad novedad-resuelto">
+                    <a href="reportes/19.html">
+                        <span class="novedad-icono" aria-hidden="true">💛</span>
+                        <b>¡Final feliz! Gato encontrado</b>
+                        <span class="novedad-detalle">· Reencuentro hace 15 días</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <button type="button" class="novedades-boton oculto" id="novedades-pausa" aria-pressed="false"
+                aria-label="Pausar la cinta de novedades">⏸</button>
+    </section>
+    <div class="cabecera">
+        <div class="contenedor cabecera-fila">
+            <a href="index.html" class="marca">
+                <span class="marca-icono" aria-hidden="true">🐾</span>
+                huellas
+                <span class="marca-comuna">Ñuñoa</span>
+            </a>
+            <a href="reportes/nuevo.html" class="btn btn-primario btn-chico cabecera-reportar">+ Reportar</a>
+
+            <!-- En celular el menú se agrupa en un panel; js/app.js muestra este botón y lo controla -->
+            <button type="button" class="menu-boton" id="menu-boton" aria-controls="menu-principal" aria-expanded="false">
+                <img src="../avatar/perro-amarillo-panuelo.svg" alt="" class="avatar" width="30" height="30">
+                <span class="menu-barras" aria-hidden="true"><span></span></span>
+                
+                <span class="menu-etiqueta menu-nombre">Ana</span><span class="solo-lectores"> · menú</span>
+                <span class="insignia" data-contador="mensajes" aria-label="0 mensajes sin leer" hidden="hidden">0</span>
+            </button>
+
+            <nav class="nav" id="menu-principal" aria-label="Menú principal">
+                
+                    <a href="perfil.html" class="menu-saludo solo-movil">
+                        <img src="../avatar/perro-amarillo-panuelo.svg" alt="" class="avatar" width="48" height="48">
+                        <span>Hola, <b>Ana (demo)</b><small>Mi perfil y avatar</small></span>
+                    </a>
+                    <p class="menu-grupo solo-movil">Tu actividad</p>
+                    <a href="mensajes.html"><span class="menu-icono solo-movil" aria-hidden="true">✉️</span>Mensajes
+                        <span class="insignia" data-contador="mensajes" hidden="hidden">0</span></a>
+                    <a href="mis-reportes.html"><span class="menu-icono solo-movil" aria-hidden="true">📋</span>Mis reportes</a>
+                    
+                
+
+                <p class="menu-grupo solo-movil">Explorar</p>
+                <a href="index.html" class="solo-movil"><span class="menu-icono" aria-hidden="true">🗺️</span>Mapa y avisos</a>
+                <a href="finales-felices.html" class="solo-movil"><span class="menu-icono" aria-hidden="true">💛</span>Finales felices</a>
+                <a href="encuesta.html" class="solo-movil"><span class="menu-icono" aria-hidden="true">📝</span>Danos tu opinión</a>
+                <a href="ayuda.html"><span class="menu-icono solo-movil" aria-hidden="true">🧭</span>Ayuda</a>
+
+                
+                    <a href="perfil.html" class="nav-perfil solo-escritorio" title="Mi perfil">
+                        <img src="../avatar/perro-amarillo-panuelo.svg" alt="" class="avatar avatar-nav" width="38" height="38">
+                        <span class="nav-perfil-nombre">Ana</span>
+                        <span class="solo-lectores">· Mi perfil</span></a>
+                    <form action="#" method="post" class="en-linea menu-salir">
+                        <button type="submit" class="enlace"><span class="menu-icono solo-movil" aria-hidden="true">👋</span>Salir</button>
+                    </form>
+                
+                
+            </nav>
+        </div>
+    </div>
+
+    <!-- Avisos en vivo (js/app.js consulta /api/avisos cada 30 s) y tarjetas emergentes -->
+    
+        
+        <div class="avisos-flotantes" id="avisos-flotantes" role="status" aria-live="polite"></div>
+    
+</header>
+<main id="contenido" tabindex="-1" class="contenedor ayuda">
+    <section class="finales-cabecera">
+        <span class="finales-emoji" aria-hidden="true">🧭</span>
+        <h1>Cómo usar Huellas</h1>
+        <p class="heroe-bajada">Una guía corta para buscar, reportar y ayudar a que más mascotas vuelvan a casa en
+            <span>Ñuñoa</span>.</p>
+    </section>
+
+    <div class="ayuda-diseno">
+        <nav class="ayuda-indice caja" aria-labelledby="ayuda-indice-titulo">
+            <h2 id="ayuda-indice-titulo">En esta página</h2>
+            <ol>
+                <li><a href="#que-es">Qué es Huellas</a></li>
+                <li><a href="#buscar">Buscar en el mapa</a></li>
+                <li><a href="#reportar">Publicar un reporte</a></li>
+                <li><a href="#coincidencias">Coincidencias</a></li>
+                <li><a href="#mensajes">Mensajes y avisos</a></li>
+                <li><a href="#difundir">Compartir y afiche</a></li>
+                <li><a href="#resuelto">Cuando aparece</a></li>
+                <li><a href="#cuenta">Tu cuenta y avatar</a></li>
+                <li><a href="#seguridad">Seguridad</a></li>
+                <li><a href="#accesibilidad">Accesibilidad</a></li>
+                <li><a href="#preguntas">Preguntas frecuentes</a></li>
+            </ol>
+        </nav>
+
+        <div class="ayuda-contenido">
+            <section class="caja" id="que-es">
+                <h2>🐾 Qué es Huellas</h2>
+                <p>Una plataforma gratuita donde los vecinos publican mascotas <b>perdidas</b>, <b>encontradas</b>
+                    y <b>avistadas</b> (vistas sueltas en la calle). El sitio compara los reportes entre sí y sugiere
+                    posibles coincidencias, para que la familia y quien vio al animal se encuentren más rápido.</p>
+                <ul class="ayuda-tipos">
+                    <li><span class="etiqueta etiqueta-perdida">Perdida</span> Se te perdió tu mascota.</li>
+                    <li><span class="etiqueta etiqueta-encontrada">Encontrada</span> Tienes contigo un animal que no es tuyo.</li>
+                    <li><span class="etiqueta etiqueta-avistada">Avistada</span> Lo viste pasar, pero no lo pudiste retener.</li>
+                </ul>
+                <p class="tenue">Puedes mirar todo sin cuenta. Para publicar o escribir a alguien necesitas
+                    <a href="registro.html">crear una cuenta</a> (solo nombre, correo y contraseña).</p>
+            </section>
+
+            <section class="caja" id="buscar">
+                <h2>🗺️ Buscar en el mapa y los avisos</h2>
+                <ol class="ayuda-pasos">
+                    <li>En el <a href="index.html">inicio</a> verás el mapa con los reportes activos y, debajo, la lista de avisos.</li>
+                    <li>Usa los <b>filtros</b> (tipo, especie, sexo) o escribe algo en el buscador: un nombre, una raza,
+                        un color, una seña o una calle de referencia.</li>
+                    <li>Toca un punto del mapa o una tarjeta para ver el reporte completo: fotos, descripción, señas y zona.</li>
+                </ol>
+                <p>La <b>cinta de novedades</b> bajo el menú muestra los últimos casos y reencuentros. Se detiene al
+                    pasar el mouse o con el botón ⏸.</p>
+                <p class="tenue">📍 Las ubicaciones son aproximadas (unos 100 metros) para proteger la casa de cada persona.</p>
+            </section>
+
+            <section class="caja" id="reportar">
+                <h2>📣 Publicar un reporte</h2>
+                <p>Toca <b>+ Reportar</b> arriba a la derecha. El formulario tiene tres pasos:</p>
+                <ol class="ayuda-pasos">
+                    <li><b>¿Qué pasó?</b> Elige perdida, encontrada o avistada y sube hasta
+                        <span>3</span> fotos. Una foto clara de cuerpo entero ayuda muchísimo.</li>
+                    <li><b>¿Cómo es?</b> Especie, raza, color, tamaño, sexo y señas. Si tiene <b>chip o collar</b>, indícalo:
+                        el número de chip permite encontrar coincidencias casi seguras.</li>
+                    <li><b>¿Dónde y cuándo?</b> Marca en el mapa dónde ocurrió y la fecha. Si encontraste al animal,
+                        cuenta dónde está ahora (contigo, en una veterinaria, etc.).</li>
+                </ol>
+                <p class="tenue">Puedes publicar hasta <span>5</span> reportes al día
+                    y editarlos cuando quieras desde <a href="mis-reportes.html">Mis reportes</a>.</p>
+                <p>¿Viste a una mascota que aparece como perdida? En su reporte toca
+                    <b>“¿La viste? Reporta un avistamiento”</b>: el formulario ya viene relacionado con ese caso.</p>
+            </section>
+
+            <section class="caja" id="coincidencias">
+                <h2>🤝 Coincidencias</h2>
+                <p>Cada reporte se compara con los del tipo contrario (por ejemplo, una perdida con las encontradas
+                    y avistadas) de los últimos <span>30</span> días y a menos de
+                    <span>5</span> km. Se puntúan
+                    especie, color, tamaño, sexo, distancia, fechas y chip; solo se muestran las que superan
+                    <span>40</span> puntos de 100.</p>
+                <p>Son <b>sugerencias, no certezas</b>. Si eres quien publicó, en tu reporte verás los botones
+                    <b>“Es la misma”</b> y <b>“No es”</b>:</p>
+                <ul>
+                    <li>Las que confirmas suben al principio y quedan registradas en el historial de ambos casos.</li>
+                    <li>Las que descartas bajan al final para que no te distraigan.</li>
+                    <li>Puedes cambiar de opinión cuando quieras.</li>
+                </ul>
+            </section>
+
+            <section class="caja" id="mensajes">
+                <h2>✉️ Mensajes y avisos</h2>
+                <p>En cada reporte hay un recuadro <b>“Escribir a quien publicó”</b>. Tu correo nunca se muestra: la
+                    conversación queda en tu <a href="mensajes.html">bandeja de Mensajes</a>, donde puedes responder.</p>
+                <p>Mientras navegas con tu cuenta abierta, el sitio te avisa con una tarjeta en la esquina cuando:</p>
+                <ul>
+                    <li>llega un mensaje nuevo, y</li>
+                    <li>alguien publica un reporte que coincide con uno tuyo (una <b>pista</b>).</li>
+                </ul>
+                <p class="tenue">El número junto a “Mensajes” indica cuántos tienes sin leer. Para evitar abusos, cada cuenta
+                    puede enviar hasta <span>10</span> mensajes por hora.</p>
+            </section>
+
+            <section class="caja" id="difundir">
+                <h2>📤 Compartir y afiche</h2>
+                <p>Desde un reporte activo puedes:</p>
+                <ul>
+                    <li><b>Compartir</b> por WhatsApp, Facebook o X, o copiar el enlace.</li>
+                    <li><b>Imprimir un afiche</b> con foto, datos y un <b>código QR</b> que lleva directo al reporte.
+                        Pégalo en almacenes, veterinarias y plazas cercanas.</li>
+                </ul>
+            </section>
+
+            <section class="caja" id="resuelto">
+                <h2>🎉 Cuando la mascota aparece</h2>
+                <p>Entra a tu reporte y toca <b>“¡Apareció! Marcar como resuelto”</b>. Puedes contar en pocas palabras
+                    cómo se reencontraron: tu historia se publica en <a href="finales-felices.html">Finales felices</a>
+                    y el reporte sale del mapa.</p>
+                <p>Si te equivocaste, usa <b>Reactivar</b> y el reporte vuelve a estar activo.</p>
+                <p>El <b>historial del caso</b>, al final de cada reporte, muestra lo que ha pasado: cuándo se publicó,
+                    ediciones, mensajes, coincidencias confirmadas y su resolución. Cada persona ve solo lo que le
+                    corresponde.</p>
+            </section>
+
+            <section class="caja" id="cuenta">
+                <h2>😺 Tu cuenta y avatar</h2>
+                <p>En <a href="perfil.html">Mi perfil</a> eliges tu avatar: un animal, un color y un accesorio
+                    (o toca <b>“Sorpréndeme”</b>). Aparece junto a tu nombre en el menú y en las conversaciones, en lugar
+                    de una foto tuya.</p>
+                <p>En <a href="mis-reportes.html">Mis reportes</a> ves todos tus casos, su estado y accesos para
+                    editarlos.</p>
+            </section>
+
+            <section class="caja" id="seguridad">
+                <h2>🛡️ Seguridad</h2>
+                <ul>
+                    <li><b>Nunca pagues “recompensas” por adelantado</b> ni entregues datos bancarios a quien dice tener
+                        tu mascota. Pide primero una foto actual o un detalle que solo tú conoces.</li>
+                    <li>Para reencontrarte, elige un lugar público y de día, o ve acompañado.</li>
+                    <li>Comparte tu teléfono solo cuando confíes en la otra persona.</li>
+                    <li>Si un reporte es falso, ofensivo o es una venta de animales, usa <b>“Denunciar este reporte”</b>.
+                        Con <span>3</span> denuncias se oculta automáticamente hasta que un
+                        moderador lo revise.</li>
+                </ul>
+            </section>
+
+            <section class="caja" id="accesibilidad">
+                <h2>♿ Accesibilidad</h2>
+                <p>El botón <b>♿</b> abajo a la derecha abre un panel donde puedes:</p>
+                <ul>
+                    <li>elegir tema claro u oscuro;</li>
+                    <li>agrandar o achicar el texto;</li>
+                    <li>activar alto contraste, una fuente más legible, espaciado amplio o enlaces subrayados;</li>
+                    <li>reducir las animaciones (también detiene la cinta de novedades).</li>
+                </ul>
+                <p class="tenue">Tus preferencias se guardan en este navegador. Todo el sitio se puede usar con teclado y
+                    lector de pantalla.</p>
+            </section>
+
+            <section class="caja" id="preguntas">
+                <h2>❓ Preguntas frecuentes</h2>
+                <details class="ayuda-pregunta">
+                    <summary>¿Cuánto cuesta?</summary>
+                    <p>Nada. Huellas es gratuito para la ciudadanía y no vende ni publica animales.</p>
+                </details>
+                <details class="ayuda-pregunta">
+                    <summary>¿Alguien puede ver mi correo o mi dirección?</summary>
+                    <p>No. El correo solo lo usa el sistema y la ubicación del mapa es aproximada. Tú decides si compartes
+                        otro dato en un mensaje.</p>
+                </details>
+                <details class="ayuda-pregunta">
+                    <summary>Encontré un animal, ¿qué hago primero?</summary>
+                    <p>Revisa si tiene collar o placa y pide en una veterinaria cercana que lean si tiene chip.
+                        Luego publica un reporte de <b>encontrada</b> y revisa las coincidencias que te sugiere el sitio.</p>
+                </details>
+                <details class="ayuda-pregunta">
+                    <summary>¿Por qué no veo coincidencias en mi reporte?</summary>
+                    <p>Puede que aún no haya reportes parecidos cerca. Las coincidencias se calculan cada vez que abres el
+                        reporte y te avisaremos cuando aparezca una nueva pista mientras navegas. Mientras tanto, comparte
+                        tu reporte e imprime el afiche.</p>
+                </details>
+                <details class="ayuda-pregunta">
+                    <summary>¿Puedo publicar fuera de <span>Ñuñoa</span>?</summary>
+                    <p>Este es un piloto en <span>Ñuñoa</span>, así que el mapa se centra
+                        allí. Si tu caso está cerca del límite, publícalo igual: las coincidencias consideran la distancia,
+                        no el nombre de la comuna.</p>
+                </details>
+                <details class="ayuda-pregunta">
+                    <summary>¿Cómo ayudo a mejorar el sitio?</summary>
+                    <p>Responde la <a href="encuesta.html">encuesta del piloto</a>: son 2 minutos y nos ayudan a decidir
+                        qué mejorar.</p>
+                </details>
+            </section>
+        </div>
+    </div>
+</main>
+<footer>
+    <div class="ola" aria-hidden="true"></div>
+    <div class="pie">
+        <div class="contenedor">
+            <div class="pie-grilla">
+                <div>
+                    <a href="index.html" class="marca"><span class="marca-icono" aria-hidden="true">🐾</span> huellas</a>
+                    <p>Búsqueda colaborativa de mascotas perdidas, encontradas y avistadas en
+                        <span>Ñuñoa</span>. Entre vecinos, cada pista cuenta.</p>
+                </div>
+                <div>
+                    <h3>Reportar</h3>
+                    <ul>
+                        <li><a href="reportes/nuevo_tipo-PERDIDA.html">Perdí mi mascota</a></li>
+                        <li><a href="reportes/nuevo_tipo-ENCONTRADA.html">Encontré una mascota</a></li>
+                        <li><a href="reportes/nuevo_tipo-AVISTADA.html">Vi una mascota suelta</a></li>
+                        <li><a href="finales-felices.html">💛 Finales felices</a></li>
+                        <li><a href="encuesta.html">📝 Danos tu opinión</a></li>
+                        <li><a href="ayuda.html">🧭 Cómo usar Huellas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Tu seguridad</h3>
+                    <ul>
+                        <li>📍 Ubicaciones siempre aproximadas</li>
+                        <li>✉️ Tu correo nunca se muestra</li>
+                        <li>🚩 Reportes moderados por la comunidad</li>
+                        <li>🤝 Coincidencias: sugerencias que tú confirmas</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>El equipo</h3>
+                    <ul class="pie-equipo">
+                        <li><b>Luis Quintana</b><span>Coordinación y alianzas</span></li>
+                        <li><b>Daniel Sagua</b><span>Arquitectura y desarrollo</span></li>
+                        <li><b>Jaime Sepúlveda</b><span>Datos, calidad y seguridad</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pie-legal">
+                <p>Nunca pagues “recompensas” por adelantado. Si algo te parece sospechoso, denúncialo.</p>
+                <p>Proyecto PEP801 · Plataforma gratuita para la ciudadanía · Piloto en <span>Ñuñoa</span>, Gran Santiago</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de accesibilidad (lo controla js/app.js; las preferencias se guardan en este navegador) -->
+    <button type="button" class="a11y-boton" id="a11y-boton" aria-controls="a11y-panel" aria-expanded="false"
+            title="Accesibilidad" aria-label="Opciones de accesibilidad">♿</button>
+    <section class="a11y-panel" id="a11y-panel" role="dialog" aria-labelledby="a11y-titulo" hidden>
+        <h2 id="a11y-titulo">Accesibilidad
+            <button type="button" class="a11y-cerrar" id="a11y-cerrar" aria-label="Cerrar panel">✕</button></h2>
+
+        <fieldset class="a11y-grupo">
+            <legend>Tema</legend>
+            <div class="a11y-segmentos">
+                <label><input type="radio" name="a11y-tema" value="auto"> Automático</label>
+                <label><input type="radio" name="a11y-tema" value="claro"> ☀️ Claro</label>
+                <label><input type="radio" name="a11y-tema" value="oscuro"> 🌙 Oscuro</label>
+            </div>
+        </fieldset>
+
+        <fieldset class="a11y-grupo">
+            <legend>Tamaño del texto</legend>
+            <div class="a11y-tamano">
+                <button type="button" id="a11y-menos" aria-label="Achicar texto">A−</button>
+                <output id="a11y-escala" aria-live="polite">100%</output>
+                <button type="button" id="a11y-mas" aria-label="Agrandar texto">A+</button>
+            </div>
+        </fieldset>
+
+        <fieldset class="a11y-grupo">
+            <legend>Lectura</legend>
+            <label class="a11y-interruptor"><span>Alto contraste<small>Colores más marcados, sin fondos decorativos</small></span>
+                <input type="checkbox" data-pref="contraste"></label>
+            <label class="a11y-interruptor"><span>Fuente legible<small>Atkinson Hyperlegible, pensada para baja visión</small></span>
+                <input type="checkbox" data-pref="fuenteLegible"></label>
+            <label class="a11y-interruptor"><span>Espaciado amplio<small>Más aire entre letras, palabras y líneas</small></span>
+                <input type="checkbox" data-pref="espaciado"></label>
+            <label class="a11y-interruptor"><span>Subrayar enlaces</span>
+                <input type="checkbox" data-pref="subrayar"></label>
+            <label class="a11y-interruptor"><span>Reducir animaciones</span>
+                <input type="checkbox" data-pref="sinMovimiento"></label>
+        </fieldset>
+
+        <button type="button" class="btn btn-chico a11y-restablecer" id="a11y-restablecer">Restablecer todo</button>
+    </section>
+</footer>
+</body>
+</html>
