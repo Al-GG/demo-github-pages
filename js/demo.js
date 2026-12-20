@@ -12,8 +12,13 @@
     .demo-banda{position:relative;z-index:60;background:#2b2140;color:#fff7ec;font:600 .9rem/1.4 system-ui,sans-serif;
       padding:.45rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:center;text-align:center}
     .demo-banda a{color:#ffd29a;text-decoration:underline;text-underline-offset:2px}
-    .demo-banda a[aria-current]{color:#fff;text-decoration:none;background:#ff6b2c;border-radius:99px;padding:.05rem .6rem}
-    .demo-banda nav{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+    .demo-banda a[aria-current]{color:#fff;font-weight:800;text-decoration-thickness:2px}
+    .demo-banda nav{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+    @media (max-width:760px){
+      .demo-banda{font-size:.78rem;padding:.3rem .6rem;gap:.5rem;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto}
+      .demo-banda .demo-largo{display:none}
+      .demo-banda nav{flex-wrap:nowrap;gap:.55rem}
+    }
     .demo-aviso{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:9999;max-width:min(92vw,30rem);
       background:#2b2140;color:#fff7ec;padding:.8rem 1.1rem;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);
       font:500 .95rem/1.45 system-ui,sans-serif}
@@ -75,7 +80,10 @@
     const banda = document.createElement('div');
     banda.className = 'demo-banda';
     const texto = document.createElement('span');
-    texto.textContent = '🧪 Demo con datos ficticios · nada se guarda · ver como:';
+    const largo = document.createElement('span');
+    largo.className = 'demo-largo';
+    largo.textContent = ' con datos ficticios · nada se guarda';
+    texto.append('🧪 Demo', largo, ' · ver como:');
     const nav = document.createElement('nav');
     nav.setAttribute('aria-label', 'Vistas de la demo');
     Object.entries(NOMBRES).forEach(([clave, nombre]) => {
