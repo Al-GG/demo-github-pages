@@ -1,1 +1,1 @@
-[{"id":3,"titulo":"Perro encontrado","tipo":"ENCONTRADA","especie":"Perro","lat":-33.442,"lng":-70.61,"fecha":"2026-12-13","foto":"/fotos/52b335a1-0fe0-4ee0-aadb-ca323eb94e48.jpg"}]
+[{"id":3,"titulo":"Perro encontrado","tipo":"ENCONTRADA","especie":"Perro","lat":-33.442,"lng":-70.61,"fecha":"2026-12-13","foto":"../fotos/52b335a1-0fe0-4ee0-aadb-ca323eb94e48.jpg","url":"reportes/3.html"}]

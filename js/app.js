@@ -21,17 +21,19 @@
   }
 
   // Construye el popup con nodos DOM (no innerHTML) para evitar inyección de HTML
-  function popup(p) {
+  // La foto se resuelve respecto de la URL del JSON y p.url (si viene) respecto de la página:
+  // así el mapa también funciona en la copia estática publicada en una subcarpeta.
+  function popup(p, urlApi) {
     const div = document.createElement('div');
     if (p.foto) {
       const img = document.createElement('img');
-      img.src = p.foto;
+      img.src = new URL(p.foto, urlApi).href;
       img.alt = '';
       img.className = 'popup-foto';
       div.appendChild(img);
     }
     const a = document.createElement('a');
-    a.href = '/reportes/' + encodeURIComponent(p.id);
+    a.href = p.url || '/reportes/' + encodeURIComponent(p.id);
     a.textContent = p.titulo;
     div.appendChild(a);
     const fecha = document.createElement('div');
@@ -42,13 +44,14 @@
 
   function mapaInicio(el) {
     const { mapa } = crearMapa(el, 14);
-    fetch(el.dataset.api, { headers: { Accept: 'application/json' } })
+    const urlApi = new URL(el.dataset.api, location.href);
+    fetch(urlApi, { headers: { Accept: 'application/json' } })
       .then(r => r.json())
       .then(puntos => {
         puntos.forEach(p => {
           L.circleMarker([p.lat, p.lng], {
             radius: 10, color: TINTA(), weight: 2.5, fillColor: COLORES[p.tipo] || '#999', fillOpacity: 1
-          }).bindPopup(popup(p)).addTo(mapa);
+          }).bindPopup(popup(p, urlApi)).addTo(mapa);
         });
       })
       .catch(() => { /* el listado sigue disponible bajo el mapa */ });
