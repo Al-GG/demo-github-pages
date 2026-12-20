@@ -59,7 +59,7 @@
       const texto = (datos.get('q') || '').trim();
       const params = new URLSearchParams();
       ['tipo', 'especie', 'sexo'].forEach(k => params.set(k, datos.get(k) || ''));
-      if (texto) sessionStorage.setItem('demo-aviso', 'En la demo estática se filtra por tipo, especie y sexo; la búsqueda por texto necesita el servidor.');
+      if (texto) sessionStorage.setItem('demo-aviso', 'La búsqueda por texto no está disponible en esta versión: se filtró por tipo, especie y sexo.');
       location.href = new URL('index' + sufijo(params) + '.html#buscar', carpeta).href;
       return;
     }
@@ -73,7 +73,7 @@
       location.href = new URL(destino + 'index.html', raiz).href;
       return;
     }
-    avisar('🧪 Esto es una demo estática: aquí la acción se enviaría al servidor, pero nada se guarda.');
+    avisar('Esta acción no está disponible en esta versión del sitio.');
   }, true);
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -82,10 +82,10 @@
     const texto = document.createElement('span');
     const largo = document.createElement('span');
     largo.className = 'demo-largo';
-    largo.textContent = ' con datos ficticios · nada se guarda';
-    texto.append('🧪 Demo', largo, ' · ver como:');
+    largo.textContent = ' (datos de ejemplo)';
+    texto.append('👀 Ver como', largo, ':');
     const nav = document.createElement('nav');
-    nav.setAttribute('aria-label', 'Vistas de la demo');
+    nav.setAttribute('aria-label', 'Cambiar de vista');
     Object.entries(NOMBRES).forEach(([clave, nombre]) => {
       const a = document.createElement('a');
       a.href = new URL((clave === 'visitante' ? '' : clave + '/') + 'index.html', raiz).href;
@@ -123,7 +123,7 @@
       const caja = document.createElement('div');
       caja.className = 'demo-cuentas';
       const p = document.createElement('p');
-      p.textContent = 'En la demo no hay contraseñas: elige una cuenta de ejemplo.';
+      p.textContent = 'Elige una cuenta de ejemplo para entrar:';
       const ana = document.createElement('a');
       ana.href = new URL('ana/index.html', raiz).href;
       ana.className = 'boton';
